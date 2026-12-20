@@ -11,3 +11,24 @@ body {
 .slider-box {
   text-align: center;
 }
+
+.room-box {
+  text-align: center;
+}
+
+#room {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.person {
+  background-color: white;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.match {
+  background-color: #b6ecc4;
+}
