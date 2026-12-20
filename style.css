@@ -4,10 +4,4 @@ body {
   padding: 0 20px;
   font-family: sans-serif;
   line-height: 1.6;
-  text-align: center;
-}
-
-ul {
-  list-style-position: inside;
-  padding: 0;
 }
