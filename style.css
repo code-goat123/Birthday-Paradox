@@ -12,6 +12,23 @@ body {
   text-align: center;
 }
 
+#slider {
+  width: 400px;
+  accent-color: #1f7a70;
+}
+
+.marks {
+  width: 400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+#mark23 {
+  position: relative;
+  left: -6px;
+}
+
 .room-box {
   text-align: center;
 }
@@ -27,6 +44,16 @@ body {
   background-color: white;
   padding: 8px;
   border-radius: 8px;
+}
+
+#new-room {
+  background-color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
 }
 
 .match {
