@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Birthday Paradox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>The Birthday Paradox</h1>
+  <p>The birthday problem, or the birthday paradox, is a surprising statistic of the probability that at least two people in a room share a birthday. In a room with just 23 people, there's about a 50% chance that at least two of them have the same birthday. Obviously, it feels wrong, since there are 365 possible birthdays(366 technically, because of leap years, but in this page I will disregard February 29th because the effect on the probability is menial), and you'd assume that there'd be a higher amount of people required for this ≈50% chance.</p>
+
+  <h2>Why?</h2>
+  <p>Let's derive this stat. To do this, we can calculate the probability that nobody shares a birthday, and then subtract it from 1, or 100%.</p>
+  <ul>
+    <li>Person 1 can have any birthday, so for them to have a unique birthday it can be any of the 365: 365/365</li>
+    <li>Person 2 can have any birthday except Person 1's: 364/365</li>
+    <li>Person 3 can have any birthday except Person 1's and person 2's: 363/365</li>
+    <li>This keeps going on until Person n.</li>
+  </ul>
+
+  <p>Then, to get the probability that everybody has unique birthdays, we can multiply these numbers.</p>
+  <ul>
+    <li>P(unique) with three people is (365 / 365) * (364 / 365) * (363 / 365).</li>
+    <li>P(unique) with n people is (365 / 365) * ... * ( (366-n) / 365)</li>
+    <li>And as aforementioned, P(at least one shared birthday) = 1 - P(unique)</li>
+  </ul>
+
+  <p>Calculated, it results in:</p>
+  <p>[slider]</p>
+
+  <p>Now, for the smarties out there who've probably noticed, it isn't actually a paradox. It is mathematically sound, but it does contradict our intuition. However, paradox does sound cooler :)</p>
+
+  <p>If you were wondering what it would be like in a real room with 23 people, below is a visualization where you can press the randomize button to generate a new room:</p>
+  <p>[visualization]</p>
+
+  <h2>Sources</h2>
+  <p><a href="https://en.wikipedia.org/wiki/Birthday_problem">https://en.wikipedia.org/wiki/Birthday_problem</a></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
