@@ -34,14 +34,19 @@
     <p>People in the room: <span id="people">23</span></p>
     <input type="range" id="slider" min="1" max="75" value="23">
     <p>Probability of at least one shared birthday: <span id="probability"></span></p>
+    <p>Possible pairs of people: <span id="pairs"></span></p>
   </div>
 
   <p>Now, for the smarties out there who've probably noticed, it isn't actually a paradox. It is mathematically sound, but it does contradict our intuition. However, paradox does sound cooler :)</p>
 
   <p>If you were wondering what it would be like in a real room with 23 people, below is a visualization where you can press the randomize button to generate a new room:</p>
   <div class="room-box">
+    <p>Your birthday: <input type="date" id="your-birthday"></p>
     <div id="room"></div>
     <button id="new-room">Generate new birthdays</button>
+    <p>Rooms tried: <span id="tried">0</span></p>
+    <p>Rooms where two people shared a birthday: <span id="matched">0</span></p>
+    <p>Rooms where someone shared your birthday: <span id="you-matched">0</span></p>
   </div>
 
   <p>It's crazy, right? Now, why does this feel so unintuitive? Well, when people think of 2 people sharing birthdays, you don't think about if it were to be some other 2 people. You think about if it were to be you and another person sharing a birthday, and the probability for that is much lower because to get the same 50% chance, you need to be in a room with about 253 other people. However, one thing that's important to think about is that it doesn't have to be a pair with you. So it's comparing all the pairs, and the number of pairs grows much faster than the number of people. 23 people make 253 pairs, which is what creates this stunning percentage. Overall, the birthday problem is just a neat, surprising mathematical observation. Thanks for checking the site out!</p>

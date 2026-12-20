@@ -1,6 +1,7 @@
 let slider = document.getElementById("slider");
 let peopleText = document.getElementById("people");
 let probabilityText = document.getElementById("probability");
+let pairsText = document.getElementById("pairs");
 
 function update() {
   let people = slider.value;
@@ -14,6 +15,7 @@ function update() {
 
   peopleText.textContent = people;
   probabilityText.textContent = (shared * 100).toFixed(2) + "%";
+  pairsText.textContent = people * (people - 1) / 2;
 }
 
 slider.addEventListener("input", update);
@@ -30,8 +32,26 @@ let names = [
 
 let room = document.getElementById("room");
 let button = document.getElementById("new-room");
+let yourBirthday = document.getElementById("your-birthday");
+let triedText = document.getElementById("tried");
+let matchedText = document.getElementById("matched");
+let youMatchedText = document.getElementById("you-matched");
+
+let tried = 0;
+let matched = 0;
+let youMatched = 0;
 
 function makeRoom() {
+  let yourDateText = "";
+  if (yourBirthday.value != "") {
+    let parts = yourBirthday.value.split("-");
+    let yourDate = new Date(2025, parts[1] - 1, parts[2]);
+    yourDateText = yourDate.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }
+
+  let foundMatch = false;
+  let foundYou = false;
+
   let birthdays = [];
   for (let i = 0; i < 23; i++) {
     birthdays.push(Math.floor(Math.random() * 365));
@@ -59,11 +79,30 @@ function makeRoom() {
     }
     if (sameBirthday > 1) {
       box.className = "person match";
+      foundMatch = true;
+    }
+
+    if (dateText == yourDateText) {
+      box.className = "person you";
+      foundYou = true;
     }
 
     room.appendChild(box);
   }
+
+  tried = tried + 1;
+  if (foundMatch) {
+    matched = matched + 1;
+  }
+  if (foundYou) {
+    youMatched = youMatched + 1;
+  }
+
+  triedText.textContent = tried;
+  matchedText.textContent = matched;
+  youMatchedText.textContent = youMatched;
 }
 
 button.addEventListener("click", makeRoom);
+yourBirthday.addEventListener("change", makeRoom);
 makeRoom();
